@@ -249,3 +249,16 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; }
     .device, .ticket-led { animation: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Fotos reales (16/12/2026) ---------- */
+.hero-photo { position: absolute; inset: 6% 4% 6% 8%; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 6px rgba(99, 102, 241, .12); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(99, 102, 241, .18), transparent 45%, rgba(8, 10, 20, .35)); }
+.hero-visual .spec-tag { z-index: 2; }
+.product-media.has-photo { overflow: hidden; }
+.product-media.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s var(--ease); }
+.product:hover .product-media.has-photo img { transform: scale(1.06); }
+.product-media.has-photo > :not(img) { z-index: 1; }
+.deal-photo { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.tecnico-photo { margin: 22px 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); }
+.tecnico-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }

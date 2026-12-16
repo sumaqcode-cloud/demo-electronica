@@ -52,7 +52,7 @@
         var off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
         var msg = (cfg.messages.product || '') + p.name + ' (' + SC.money(p.price) + ')';
         return '<article class="product reveal">' +
-            '<div class="product-media">' + icon(p.icon) +
+            '<div class="product-media' + (p.photo ? ' has-photo' : '') + '">' + (p.photo ? '<img src="' + SC.esc(p.photo) + '" alt="' + SC.esc(p.name) + '" loading="lazy" width="640" height="480">' : icon(p.icon)) +
                 (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
                 (off ? '<span class="badge badge-hot">-' + off + '%</span>' : '') +
             '</div>' +
@@ -116,7 +116,7 @@
         var cta = document.querySelector('[data-deal-cta]');
         if (cta) { cta.href = SC.waUrl((cfg.messages.deal || '') + d.title + ' (' + SC.money(d.price) + ')'); cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
         var vis = document.querySelector('[data-deal-icons]');
-        if (vis) vis.innerHTML = (d.icons || []).map(function (n, i) { return '<div class="deal-ico deal-ico-' + i + '">' + icon(n) + '</div>'; }).join('');
+        if (vis) vis.innerHTML = d.photo ? '<img class="deal-photo" src="' + SC.esc(d.photo) + '" alt="" loading="lazy" width="900" height="900">' : (d.icons || []).map(function (n, i) { return '<div class="deal-ico deal-ico-' + i + '">' + icon(n) + '</div>'; }).join('');
 
         // Cuenta regresiva hasta la medianoche (hora de Lima)
         var cd = { h: document.querySelector('[data-cd="h"]'), m: document.querySelector('[data-cd="m"]'), s: document.querySelector('[data-cd="s"]') };
