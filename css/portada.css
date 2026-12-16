@@ -1,0 +1,70 @@
+/* Portada: los equipos sobre la mesa, como foto de producto, con su precio marcado */
+.hero {
+    position: relative;
+    padding: 0;
+    height: min(calc(100svh - 72px), 62vw);
+    min-height: 560px;
+    background: linear-gradient(90deg, #26272a 0%, rgba(38, 39, 42, .55) 22%, rgba(38, 39, 42, 0) 42%), linear-gradient(180deg, #949597 0%, #8a8b8d 45%, #646466 100%);
+    color: #fff;
+    overflow: hidden;
+}
+.mesa { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 2000 / 1589; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.punto-capa { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 2000 / 1589; z-index: 3; pointer-events: none; }
+.punto-capa .punto { pointer-events: auto; }
+.mesa img { width: 100%; height: 100%; display: block; }
+
+.hero-inner { position: relative; z-index: 2; display: block; padding-top: clamp(32px, 6vh, 64px); }
+.hero-copy { max-width: 500px; }
+.hero h1, .hero-lead { text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+.hero .hero-inner { height: 100%; display: flex; align-items: center; padding-top: 0; }
+.hero .kicker { color: #d9dbe0; }
+.hero h1 { color: #fff; font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: .98; letter-spacing: -.04em; margin-bottom: 16px; }
+.hero-lead { color: #d0d2d7; max-width: 46ch; margin-bottom: 24px; }
+.hero .btn-primary { background: #fff; color: #111317; box-shadow: none; }
+.hero .btn-primary:hover { background: #e9ebef; box-shadow: none; }
+.hero .btn-outline { background: transparent; border-color: rgba(255, 255, 255, .5); color: #fff; }
+.hero .btn-outline:hover { background: rgba(255, 255, 255, .1); }
+
+/* Puntos con precio sobre cada equipo */
+.punto {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    gap: 1px;
+    transform: translate(-6px, -6px);
+    padding: 8px 12px 8px 26px;
+    background: rgba(255, 255, 255, .92);
+    color: #111317;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45);
+    text-decoration: none;
+    line-height: 1.15;
+    transition: transform .2s ease;
+}
+.punto::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: #ff5a1f;
+    box-shadow: 0 0 0 4px rgba(255, 90, 31, .25);
+}
+.punto span { font-size: .78rem; color: #4a4e55; }
+.punto b { font-size: 1.05rem; white-space: nowrap; }
+.punto:hover { transform: translate(-6px, -9px); }
+
+@media (max-width: 760px) {
+    .hero { height: auto; min-height: 0; background: #78787b; }
+    .mesa { position: relative; width: 100%; height: auto; margin-top: -18%; -webkit-mask-image: none; mask-image: none; }
+    .punto-capa { top: 0; right: auto; left: 0; bottom: auto; width: 100%; height: auto; margin-top: -18%; }
+    .hero .hero-inner { height: auto; display: block; padding: 4px 0 40px; }
+    .hero { background: linear-gradient(90deg, #6f6f72, #8e8e91 60%, #a9a9ab); }
+    .punto { padding: 5px 8px 5px 20px; }
+    .punto::before { left: 7px; width: 7px; height: 7px; margin-top: -3.5px; }
+    .punto span { display: none; }
+    .punto b { font-size: .85rem; }
+}
